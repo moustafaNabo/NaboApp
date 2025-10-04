@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>متجر أبناء نابو التجارية</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{--accent:#ef7b3a;--dark:#222}
+    body{background:#f7f8fa;font-family: 'Tajawal', system-ui, sans-serif;color:var(--dark)}
+    .navbar-brand .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#ffd89b,red);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    .hero{background:linear-gradient(180deg, rgba(239,123,58,0.06), rgba(255,255,255,0));padding:2.5rem 0}
+    .card-product{border-radius:12px;box-shadow:0 8px 30px rgba(14,20,47,0.06);overflow:hidden}
+    .price{font-weight:800;color:var(--accent)}
+    .whatsapp-fab{position:fixed;left:1rem;bottom:1.2rem;background:#25D366;color:#fff;border-radius:999px;padding:.6rem .9rem;box-shadow:0 6px 18px rgba(37,211,102,0.18);z-index:1050}
+    .brand{color:red;font-weight:800}
+    .footer{background:#0f1724;color:#fff;padding:2.2rem 0}
+    .carousel .carousel-item{min-height:260px}
+    .carousel .carousel-item img{object-fit:cover;height:450px;width:100%}
+    @media (max-width:576px){ .carousel .carousel-item img{height:260px} }
+    .badge-new{background:linear-gradient(90deg,#ff7a59,#ffb86b);color:#fff;font-weight:700}
+    .rounded-3{width: 120px;}
+    .about {width: 200px !important;}
+    button.btn-close {
+    position: absolute;
+    left: 20px;
+    color: black;
+    /* background: red; */
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div class="logo">ن</div>
+      <div class="d-flex flex-column">
+        <span class="brand">أبناء نابو التجارية</span>
+        <small class="text-muted">نجع حمادى – امتداد مسجد اللواء</small>
+      </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">المنتجات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">عن الشركة</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+      </ul>
+
+      <form class="d-flex ms-auto me-3" role="search" onsubmit="event.preventDefault(); filterProducts();">
+        <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن منتج..." aria-label="Search">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+
+      <a class="btn btn-success d-flex align-items-center" style="margin: 30px 0;" href="https://chat.whatsapp.com/EauEHupmaCU3jvVS88uEPU" target="_blank">
+        <i class="bi bi-whatsapp me-2"></i>جروب الواتساب
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO / CAROUSEL -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
+            <div class="carousel-item active">
+              <img src="image/logo.jpg" class="d-block w-100" alt="slide1">
+              <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+                <h3 class="fw-bold">انتظروا متجر نابو للأحلام</h3>
+                <p>عروض وموديلات جديدة يوميًا — تابعنا على الجروب!</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="image/5.jpg" class="d-block w-100" alt="slide2">
+              <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+                <h3 class="fw-bold">تشكيلة شتوية مميزة</h3>
+                <p>دفا وأناقة وجودة — كل المقاسات متوفرة</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="image/2.jpg" class="d-block w-100" alt="slide3">
+              <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+                <h3 class="fw-bold">أدوات منزلية عملية</h3>
+                <p>منتجات عملية من أدوات مطبخ، عبايات، وإكسسوارات</p>
+              </div>
+            </div>
+
+            <!-- @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ -->
+
+            <!-- سلايدر المنتجات -->
+
+    <!-- جلابيب -->
+    <div class="carousel-item">
+      <img src="image/33.jpg" class="d-block w-100" alt="slide1">
+      <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+        <h3 class="fw-bold">جلابيات رجالي قطنية</h3>
+        <p>خامة ممتازة وتصميم أنيق – متاحة بكل المقاسات</p>
+      </div>
+    </div>
+
+    <!-- إدناءات -->
+    <div class="carousel-item">
+      <img src="image/33 (2).jpg" class="d-block w-100" alt="slide2">
+      <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+        <h3 class="fw-bold">إدناءات حريمي راقية</h3>
+        <p>تصميمات محتشمة بأجود الخامات – تبدأ من 1100 ج</p>
+      </div>
+    </div>
+
+    <!-- شنط مدرسية -->
+    <div class="carousel-item">
+      <img src="image/33 (3).jpg" class="d-block w-100" alt="slide3">
+      <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+        <h3 class="fw-bold">شنط مدرسية مميزة</h3>
+        <p>خامات قوية وتصميمات عصرية تناسب جميع الأعمار</p>
+      </div>
+    </div>
+
+    <!-- لانش بوكس -->
+    <div class="carousel-item">
+      <img src="image/33 (4).jpg" class="d-block w-100" alt="slide4">
+      <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+        <h3 class="fw-bold">لانش بوكس عملي</h3>
+        <p>متوفر بألوان وأحجام مختلفة – مثالي للدراسة أو العمل</p>
+      </div>
+    </div>
+
+    <!-- كشافات -->
+    <div class="carousel-item">
+      <img src="image/33 (5).jpg" class="d-block w-100" alt="slide5">
+      <div class="carousel-caption d-none d-md-block text-end" style="right:2rem;left:auto;">
+        <h3 class="fw-bold">كشافات ألماني عالية الجودة</h3>
+        <p>إضاءة قوية وشحن سريع – أسعار تبدأ من 750 ج</p>
+      </div>
+    </div>
+
+ 
+
+  
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">السابق</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">التالي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="p-4 bg-white rounded-4 shadow-sm">
+          <h4 class="fw-bold">ترند اليوم</h4>
+          <p class="small text-muted">اختيارات مختارة بعناية من منتجاتنا الأفضل مبيعًا — صور حقيقية وجودة مضمونة.</p>
+          <div class="d-flex gap-3 flex-column">
+            <div class="d-flex gap-3 align-items-center">
+              <img src="image/3.jpg" class="rounded-3" alt="prod1">
+              <div>
+                <div class="fw-bold">دفاية موناليزا</div>
+                <div class="small-muted text-muted">من S إلى 5XL</div>
+                <div class="price mt-1">من 310 ج</div>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+              <img src="image/4.jpg" class="rounded-3" alt="prod2">
+              <div>
+                <div class="fw-bold">فواحة أناناس</div>
+                <div class="small-muted text-muted">ديكور وريحة منعشة</div>
+                <div class="price mt-1">750 ج</div>
+              </div>
+            </div>
+            <a href="#products" class="btn btn-outline-primary mt-3">تصفح كل المنتجات</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">منتجاتنا</h3>
+      <div>
+        <select id="categoryFilter" class="form-select form-select-sm" onchange="filterProducts()">
+          <option value="all">كل الفئات</option>
+          <option value="رجالي">رجالي</option>
+          <option value="حريمي">حريمي</option>
+          <option value="الكترونيات">الكترونيات</option>
+          <option value="منزلي">منزلي</option>
+          <option value="مستلزمات مدرسية">مستلزمات مدرسية</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="row g-4">
+      <!-- sample product card -->
+      <!-- Card template: data-name, data-category for filtering -->
+      <div class="col-6 col-md-4 col-lg-3" data-name="دفاية موناليزا" data-category="رجالي">
+        <div class="card card-product">
+          <img src="image/1.jpg" class="card-img-top" alt="دفاية">
+          <div class="card-body">
+            <h5 class="card-title">دفاية موناليزا</h5>
+            <p class="card-text small text-muted">خامة ممتازة، مقاسات كاملة</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">من 310 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3" data-name="فواحة أناناس" data-category="منزلي">
+        <div class="card card-product">
+          <img src="image/4.jpg" class="card-img-top" alt="فواحة">
+          <div class="card-body">
+            <h5 class="card-title">فواحة أناناس</h5>
+            <p class="card-text small text-muted">ديكور وريحة منعشة</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">750 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3" data-name="مروحة شحن" data-category="الكترونيات">
+        <div class="card card-product">
+          <img src="image/6.jpg" class="card-img-top" alt="مروحة">
+          <div class="card-body">
+            <h5 class="card-title">مروحة يد شحن</h5>
+            <p class="card-text small text-muted">موديلات صغيرة وعملية</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">125 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3" data-name="كشاف الماني 203" data-category="الكترونيات">
+        <div class="card card-product">
+          <img src="image/7.jpg" class="card-img-top" alt="كشاف">
+          <div class="card-body">
+            <h5 class="card-title">كشاف ألماني 203</h5>
+            <p class="card-text small text-muted">قوة إضاءة وجودة عالية</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">750 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -------------------------------------------- -->
+
+      
+
+      <!-- more product cards can be duplicated similarly -->
+
+      <!-- 3333333333333333333333333 -->
+
+  <!-- جلابية رجالي قطن 1 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية قطن" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/٢٠٢٥٠٥٢١_١٨٠٢٤٣.jpg" class="card-img-top" alt="جلابية رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية رجالي قطن</h5>
+        <p class="card-text small text-muted">خامة قطن 100% – راحة وأناقة</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">575 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- جلابية رجالي قطن 2 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية قطن" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/٢٠٢٥٠٥٢٢_١٧٣٩٠٥.jpg" class="card-img-top" alt="جلابية رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية رجالي قطن</h5>
+        <p class="card-text small text-muted">تصميم كلاسيك عصري وأنيق</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">575 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- جلابية رجالي قطن 3 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية قطن" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/٢٠٢٥٠٥٢٢_١٧٣٩١٩.jpg" class="card-img-top" alt="جلابية رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية رجالي قطن</h5>
+        <p class="card-text small text-muted">مقاسات كاملة – مناسبة لكل الأذواق</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">575 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- جلابية رجالي قطن 4 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية قطن" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/٢٠٢٥٠٥٢٢_١٧٤٠١٤.jpg" class="card-img-top" alt="جلابية رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية رجالي قطن</h5>
+        <p class="card-text small text-muted">ألوان متعددة تناسب كل المناسبات</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">575 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- 33333333333333333333333333333333333333333333333333333333333333333333333 -->
+
+<!-- جلابية كبك رجالي 1 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية كبك" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/22 (1).jpg" class="card-img-top" alt="جلابية كبك رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية كبك رجالي بزراير</h5>
+        <p class="card-text small text-muted">تصميم أنيق بخامة مميزة</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">
+            <span class="text-muted text-decoration-line-through">775 ج</span>
+            <span class="fw-bold text-danger ms-2">675 ج</span>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- جلابية كبك رجالي 2 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية كبك" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/22 (2).jpg" class="card-img-top" alt="جلابية كبك رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية كبك رجالي بزراير</h5>
+        <p class="card-text small text-muted">مقاسات كاملة – تناسب كل الأذواق</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">
+            <span class="text-muted text-decoration-line-through">775 ج</span>
+            <span class="fw-bold text-danger ms-2">675 ج</span>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- جلابية كبك رجالي 3 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية كبك" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/22 (3).jpg" class="card-img-top" alt="جلابية كبك رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية كبك رجالي بزراير</h5>
+        <p class="card-text small text-muted">ألوان متعددة – خامة قطن ممتازة</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">
+            <span class="text-muted text-decoration-line-through">775 ج</span>
+            <span class="fw-bold text-danger ms-2">675 ج</span>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- جلابية كبك رجالي 4 -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="جلابية كبك" data-category="رجالي">
+    <div class="card card-product">
+      <img src="image/22 (4).jpg" class="card-img-top" alt="جلابية كبك رجالي">
+      <div class="card-body">
+        <h5 class="card-title">جلابية كبك رجالي بزراير</h5>
+        <p class="card-text small text-muted">عرض خاص – لا يفوتك 😍</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">
+            <span class="text-muted text-decoration-line-through">775 ج</span>
+            <span class="fw-bold text-danger ms-2">675 ج</span>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 2222222222222222222222222222222222222222222222222222222222222222222222222 -->
+
+      <!-- إدناءات -->
+    <div class="col-6 col-md-4 col-lg-3" data-name="إدناء" data-category="حريمي">
+      <div class="card card-product">
+        <img src="image/222.jpg" class="card-img-top" alt="إدناء حريمي">
+        <div class="card-body">
+          <h5 class="card-title">إدناء حريمي</h5>
+          <p class="card-text small text-muted">خامة فاخرة – تصميم محتشم وأنيق</p>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="price">من 1100 ج</div>
+            <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- خمارات -->
+    <div class="col-6 col-md-4 col-lg-3" data-name="خمار" data-category="حريمي">
+      <div class="card card-product">
+        <img src="image/222 (2).jpg" class="card-img-top" alt="خمار حريمي">
+        <div class="card-body">
+          <h5 class="card-title">خمار حريمي</h5>
+          <p class="card-text small text-muted">مناسب لكل المناسبات – ألوان متعددة</p>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="price">150 ج</div>
+            <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نقابات -->
+    <div class="col-6 col-md-4 col-lg-3" data-name="نقاب" data-category="حريمي">
+      <div class="card card-product">
+        <img src="image/222 (3).jpg" class="card-img-top" alt="نقاب حريمي">
+        <div class="card-body">
+          <h5 class="card-title">نقاب حريمي</h5>
+          <p class="card-text small text-muted">راحة تامة – خامة قطنية عالية الجودة</p>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="price">75 ج</div>
+            <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نوع آخر -->
+    <div class="col-6 col-md-4 col-lg-3" data-name="ملابس حريمي" data-category="حريمي">
+      <div class="card card-product">
+        <img src="image/222 (4).jpg" class="card-img-top" alt="ملابس حريمي">
+        <div class="card-body">
+          <h5 class="card-title">موديلات حريمي أخرى</h5>
+          <p class="card-text small text-muted">إسدالات – عبايات – طرح</p>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="price">أسعار متنوعة</div>
+            <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 222222222222222222222222222222222222222222 -->
+
+    <!-- 🏫 قسم المستلزمات المدرسية -->
+
+
+  <!-- لانش بوكس -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="لانش بوكس" data-category="مستلزمات مدرسية">
+    <div class="card card-product">
+      <img src="image/33 (4).jpg" class="card-img-top" alt="لانش بوكس">
+      <div class="card-body">
+        <h5 class="card-title">لانش بوكس عملي</h5>
+        <p class="card-text small text-muted">حافظ على وجباتك طازجة في كل مكان</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">150 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شنطة مدرسية -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="شنطة مدرسية" data-category="مستلزمات مدرسية">
+    <div class="card card-product">
+      <img src="image/44 (3).jpg" class="card-img-top" alt="شنطة مدرسية">
+      <div class="card-body">
+        <h5 class="card-title">شنطة مدرسية</h5>
+        <p class="card-text small text-muted">خامة متينة – تصميم عصري – ألوان متعددة</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">375 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- زمزمية مياه -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="زمزمية مياه" data-category="مستلزمات مدرسية">
+    <div class="card card-product">
+      <img src="image/44 (2).jpg" class="card-img-top" alt="زمزمية مياه">
+      <div class="card-body">
+        <h5 class="card-title">زمزمية مياه حرارية</h5>
+        <p class="card-text small text-muted">تحافظ على درجة الحرارة طوال اليوم</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">165 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- علبة مناديل كريستال -->
+  <div class="col-6 col-md-4 col-lg-3" data-name="علبة مناديل كريستال" data-category="مستلزمات مدرسية">
+    <div class="card card-product">
+      <img src="image/44.jpg" class="card-img-top" alt="علبة مناديل كريستال">
+      <div class="card-body">
+        <h5 class="card-title">علبة مناديل كريستال</h5>
+        <p class="card-text small text-muted">تصميم أنيق يضيف لمسة فخامة للمكتب أو المنزل</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="price">300 ج</div>
+          <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+<!-- 💈 قسم ماكينات الحلاقة الرجالي والحريمي -->
+
+
+      <!-- ماكينة حلاقة رجالي فجار -->
+      <div class="col-6 col-md-4 col-lg-3" data-name="ماكينة حلاقة فجار رجالي" data-category="رجالي">
+        <div class="card card-product">
+          <img src="image/55.jpg" class="card-img-top" alt="ماكينة حلاقة رجالي">
+          <div class="card-body">
+            <h5 class="card-title">ماكينة حلاقة فجار رجالي</h5>
+            <p class="card-text small text-muted">أداء احترافي، شفرات دقيقة وخامة ممتازة تدوم طويلًا</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">375 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ماكينة حلاقة حريمي فلولس -->
+      <div class="col-6 col-md-4 col-lg-3" data-name="فلولس حريمي" data-category="حريمي">
+        <div class="card card-product">
+          <img src="image/55 (2).jpg" class="card-img-top" alt="ماكينة حلاقة حريمي">
+          <div class="card-body">
+            <h5 class="card-title">فلولس الحريمي</h5>
+            <p class="card-text small text-muted">دلّعي نفسك بنعومة ولمعان بدون ألم 💖 خامة ممتازة وسهلة الاستخدام</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">175 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+   
+
+      <!-- ماكينة شمع نسائية -->
+      <div class="col-6 col-md-4 col-lg-3" data-name="جهاز شمع حريمي" data-category="حريمي">
+        <div class="card card-product">
+          <img src="image/55 (3).jpg" class="card-img-top" alt="جهاز شمع">
+          <div class="card-body">
+            <h5 class="card-title">جهاز الشمع الحريمي</h5>
+            <p class="card-text small text-muted">ودّعي الشعر الزائد ✨ بشرة ناعمة ومنتعشة كل يوم</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="price">325 ج</div>
+              <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🪑 تربيزة مذاكرة -->
+<div class="col-6 col-md-4 col-lg-3" data-name="تربيزة مذاكرة" data-category="مستلزمات مدرسية">
+  <div class="card card-product">
+    <img src="image/55 (4).jpg" class="card-img-top" alt="تربيزة مذاكرة">
+    <div class="card-body">
+      <h5 class="card-title">تربيزة مذاكرة</h5>
+      <p class="card-text small text-muted">
+        🪑 تربيزة مذاكرة مريحة وعملية جدًا، هتخلي وقت المذاكرة أسهل وأمتع!  
+        تصميم ثابت وسهل الطي، مناسبة للأطفال والكبار، مثالية للمدرسة أو البيت 🎓
+      </p>
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <div class="price">375 ج</div>
+        <button class="btn btn-sm btn-outline-primary" onclick="openQuickView(this)">عرض سريع</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+    
+
+
+  </div>
+</section>
+
+<!-- QUICKVIEW MODAL -->
+<!-- <div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تفاصيل المنتج</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body d-flex gap-3 flex-column flex-lg-row">
+        <img id="modalImg" src="https://via.placeholder.com/420x320" class="rounded-3" style="width:320px;max-width:100%" alt="img">
+        <div>
+          <h5 id="modalTitle">عنوان المنتج</h5>
+          <p id="modalDesc" class="text-muted small">وصف مختصر عن المنتج يظهر هنا.</p>
+          <div class="mt-3 d-flex align-items-center gap-3">
+            <div class="price fs-4"><span id="modalPrice">0 ج</span></div>
+            <button class="btn btn-primary">اطلب الآن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- 22222222222222222222222222222222222222222222222222 -->
+
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تفاصيل المنتج</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body d-flex gap-3 flex-column flex-lg-row">
+        <img id="modalImg" src="https://via.placeholder.com/420x320" class="rounded-3" style="width:320px;max-width:100%" alt="img">
+        <div>
+          <h5 id="modalTitle">عنوان المنتج</h5>
+          <p id="modalDesc" class="text-muted small">وصف مختصر عن المنتج يظهر هنا.</p>
+          <div class="mt-3 d-flex align-items-center gap-3">
+            <div class="price fs-4"><span id="modalPrice">0 ج</span></div>
+            <!-- زر الطلب عبر واتساب -->
+            <a id="whatsappBtn" href="#" target="_blank" class="btn btn-success">
+              اطلب عبر واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("quickViewModal").addEventListener("show.bs.modal", function () {
+    let title = document.getElementById("modalTitle").innerText.trim();
+    let price = document.getElementById("modalPrice").innerText.trim();
+
+    // نص الرسالة
+    let msg = `مرحبا 👋، أريد طلب المنتج التالي:\n📦 ${title}\n💰 السعر: ${price}`;
+
+    // رقم الواتساب (مع كود الدولة)
+    let phone = "201004495190";
+
+    // اللينك الصحيح
+    let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+
+    // حط اللينك في الزر
+    document.getElementById("whatsappBtn").setAttribute("href", url);
+  });
+</script>
+
+
+<!-- ABOUT + CONTACT -->
+<section id="about" class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <h4 class="fw-bold">عن أبناء نابو التجارية</h4>
+        <p class="text-muted">أبناء نابو متجر عائلي يقدم تشكيلات متنوعة من المنتجات المنزلية، اكسسوارات، ملابس وإلكترونيات. هدفنا نوفر منتجات عملية وبأسعار مناسبة مع خدمة سريعة واهتمام بالتفاصيل. تابعنا لمزيد من العروض والتحديثات.</p>
+        <ul class="list-unstyled small text-muted">
+          <li><i class="bi bi-geo-alt-fill me-2"></i>العنوان: نجع حمادى – امتداد مسجد اللواء – بجوار مول البراق</li>
+          <li><i class="bi bi-whatsapp me-2"></i>جروب الواتساب: انضم للمتابعة</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <img src="image/logo.jpg" class="rounded-4 about shadow-sm w-100" alt="about">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h5 class="text-white">أبناء نابو التجارية</h5>
+        <p class="small">متجر عائلي يوفر تشكيلة مميزة وجودة عالية. تواصل معنا للطلبات أو الاستفسارات.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h6 class="text-white">تواصل</h6>
+        <p class="small mb-1"><i class="bi bi-geo-alt-fill me-2"></i>نجع حمادى – امتداد مسجد اللواء – بجوار مول البراق</p>
+        <p class="small mb-1"><i class="bi bi-whatsapp me-2"></i><a href="https://chat.whatsapp.com/EauEHupmaCU3jvVS88uEPU" target="_blank" class="text-white text-decoration-none">انضم لجروب الواتساب</a></p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h6 class="text-white">تابعنا</h6>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light btn-sm" href="#"><i class="bi bi-instagram"></i></a>
+          <a class="btn btn-outline-light btn-sm" href="https://www.facebook.com/profile.php?id=100090949991004"><i class="bi bi-facebook"></i></a>
+          <a class="btn btn-outline-light btn-sm" href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-muted mt-3 small">© جميع الحقوق محفوظة - أبناء نابو التجارية</div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a class="whatsapp-fab d-flex align-items-center gap-2" href="https://chat.whatsapp.com/EauEHupmaCU3jvVS88uEPU" target="_blank">
+  <i class="bi bi-whatsapp fs-4"></i>
+  <span class="d-none d-sm-inline small">تواصل معنا</span>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Carousel autoplay speed (ms)
+  const myCarousel = document.querySelector('#homeCarousel');
+  if(myCarousel){
+    const carousel = new bootstrap.Carousel(myCarousel, {interval:4000, ride:'carousel'});
+  }
+
+  function openQuickView(btn){
+    const card = btn.closest('[data-name]');
+    const title = card.getAttribute('data-name') || card.querySelector('.card-title').innerText;
+    const img = card.querySelector('img').src;
+    const price = card.querySelector('.price') ? card.querySelector('.price').innerText : '';
+    const desc = card.querySelector('.card-text') ? card.querySelector('.card-text').innerText : '';
+
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalImg').src = img;
+    document.getElementById('modalPrice').innerText = price;
+    document.getElementById('modalDesc').innerText = desc;
+
+    const myModal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+    myModal.show();
+  }
+
+  // Simple product filter + search
+  function filterProducts(){
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const cat = document.getElementById('categoryFilter').value;
+    const items = document.querySelectorAll('#productsGrid > div');
+    items.forEach(it=>{
+      const name = (it.getAttribute('data-name')||'').toLowerCase();
+      const category = it.getAttribute('data-category')||'';
+      const matchesQ = q ? name.includes(q) : true;
+      const matchesCat = (cat==='all') ? true : (category === cat);
+      it.style.display = (matchesQ && matchesCat) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
